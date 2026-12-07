@@ -4,54 +4,6 @@
 
 每个 `.cpp` 都有自己的 `main()`，包含模式目的、生活化场景、角色对应、核心调用位置和预期输出。文件之间没有依赖，可单独编译。为避免控制台编码影响观察，运行输出使用英文，讲解注释使用中文。
 
-## 在 Visual Studio 2026 中运行
-
-1. 打开 `CppConsole.slnx`。首次从旧版本切换到这个项目结构时，保存编辑后重新打开解决方案一次。
-2. 在“源文件”的创建型、结构型、行为型分组中阅读示例。
-3. 在“头文件”下打开 **SelectPattern.h**，修改唯一的一行 `#define`，保存后按 **Ctrl+F5**；断点调试使用 **F5**。
-
-例如工厂方法：
-
-```cpp
-#define DESIGN_PATTERN_FILE "Patterns/Creational/02_FactoryMethod.cpp"
-```
-
-例如策略模式：
-
-```cpp
-#define DESIGN_PATTERN_FILE "Patterns/Behavioral/21_Strategy.cpp"
-```
-
-运行你自己编写的原始入口：
-
-```cpp
-#define DESIGN_PATTERN_FILE "main.cpp"
-```
-
-创建型目录为 `Patterns/Creational/`，结构型为 `Patterns/Structural/`，行为型为 `Patterns/Behavioral/`。路径相对于项目文件夹，必须包括 `.cpp` 后缀。
-
-**以后切换示例只修改 SelectPattern.h，不修改 DesignPattern.props，不需要重新加载项目。** 旧属性表保留在磁盘作历史记录，已不再被项目导入，`/p:DesignPattern=...` 也不再用于选择示例。
-
-每个示例仍有独立的 `main()`，可以单独编译。项目只编译 `RunPattern.cpp`，它通过头文件选择并包含一个示例；其他 cpp 固定为“不参与生成”。这是为独立教学示例设计的组织方式，普通业务项目不建议包含 cpp 文件。
-
-头文件变化会触发 C++ 的普通依赖检查。生成输出会显示 `Selected design pattern: ...`。打开哪个示例文件不决定运行哪个示例。如果 VS 询问是否生成，请选择生成；不要选择运行上一次成功生成的程序来跳过编译错误。
-
-Debug / Release、x64 / Win32 使用同一选择，输出路径固定为：
-
-- 可执行文件：`bin/<平台>/<配置>/Selected/CppConsole.exe`。
-- 中间文件：`obj/<平台>/<配置>/Selected/`。
-
-项目启用了 `/utf-8`。在 VS 开发者命令提示符中，可以在解决方案目录正常生成：
-
-```bat
-msbuild CppConsole\CppConsole.vcxproj /p:Configuration=Debug /p:Platform=x64
-```
-
-也可在项目文件夹内独立编译任意一个示例：
-
-```bat
-cl /nologo /EHsc /std:c++20 /utf-8 Patterns\Behavioral\21_Strategy.cpp /Fe:Strategy.exe
-Strategy.exe
 ```
 
 ## 示例索引
